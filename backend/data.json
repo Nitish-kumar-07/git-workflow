@@ -16,5 +16,11 @@
     "name": "Nitish kumar",
     "role": "DevOps Specialist",
     "skills": ["Docker", "Linux", "AWS"]
+  },
+  {
+    "id": 4,
+    "name": "Sumit kumar",
+    "role": "git Specialist",
+    "skills": ["git", "Linux", "AWS"]
   }
 ]
