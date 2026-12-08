@@ -58,6 +58,18 @@ def submit_data():
     except (PyMongoError, Exception) as e:
         return jsonify({"error": f"Database error: {str(e)}"}), 500
 
+@app.route("/todo" , methods=["get" ,"[post]"])
+def todo():
+    if request.method == "post":
+        item_name = request.form.get("itemName", "").strip()
+        item_description = request.form.get("itemDescription", "").strip()
+        requests.post(
+            f"{BACKEND_URL}/submittodoitem",
+            json={"itemName":item_name, "itemDescription":item_description},
+            timeout=8
+        )
+        return redirect(url_for("succes"))
+    return  render_templates("todo.html")
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
