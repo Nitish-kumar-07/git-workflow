@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Data (Microservice UI)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        .error {
+            color: #b00020;
+            background-color: #fdecea;
+            padding: 10px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>User Registration Form</h2>
+
+    {% if error %}
+    <div class="error"><strong>Error:</strong> {{ error }}</div>
+    {% endif %}
+
+    <form action="/" method="POST">
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" value="{{ name or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" value="{{ email or '' }}">
+        </div>
+        <div class="form-group">
+            <label for="message">Message / Notes *</label>
+            <textarea id="message" name="message" rows="4">{{ message or '' }}</textarea>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+
+    <p style="margin-top: 20px;">
+        <a href="http://127.0.0.1:5001/api" target="_blank">View Backend JSON API (Port 5001/api)</a>
+    </p>
+</body>
+
+</html>

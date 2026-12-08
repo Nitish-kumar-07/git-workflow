@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Karan kumar",
+    "role": "Backend Developer",
+    "skills": ["Python", "Flask", "MongoDB"]
+  },
+  {
+    "id": 2,
+    "name": "Ashish kumar",
+    "role": "Frontend Engineer",
+    "skills": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "id": 3,
+    "name": "Nitish kumar",
+    "role": "DevOps Specialist",
+    "skills": ["Docker", "Linux", "AWS"]
+  }
+]
