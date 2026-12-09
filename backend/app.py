@@ -71,5 +71,25 @@ def todo():
         return redirect(url_for("succes"))
     return  render_templates("todo.html")
 
+todo_collection = db["todo_items"]
+
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    payload = request.get_json(silent=True) or {}
+    item_name = payload.get("itemName", "").strip()
+    item_description = payload.get("itemDescription", "").strip()
+
+    if not item_name or not item_description:
+        return jsonify({"error": "itemName and itemDescription are required"}), 400
+
+    todo_collection.insert_one({
+        "itemName": item_name,
+        "itemDescription": item_description
+    })
+    return jsonify({"message": "To-Do item saved successfully"}), 201
+
+
+
+
 if __name__ == "__main__":
     app.run(debug=True, port=5001)

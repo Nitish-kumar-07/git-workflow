@@ -35,6 +35,20 @@ def index():
     return render_template("index.html")
 
 
+
+@app.route("/todo", methods=["GET", "POST"])
+def todo():
+    if request.method == "POST":
+        item_name = request.form.get("itemName", "").strip()
+        item_description = request.form.get("itemDescription", "").strip()
+        requests.post(
+            f"{BACKEND_URL}/submittodoitem",
+            json={"itemName": item_name, "itemDescription": item_description},
+            timeout=8
+        )
+        return redirect(url_for("success"))
+    return render_template("todo.html")
+
 @app.route("/success", methods=["GET"])
 def success():
     return render_template("success.html")
